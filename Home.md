@@ -6,7 +6,7 @@ Mandatary is a **security-first Docker access intermediary** for tools, automati
 
 Instead of giving every integration direct access to Docker, Mandatary places an explicit authorization boundary between callers and the host.
 
-> **Development status:** Mandatary is under active development toward its first release. This page introduces the approved design and roadmap; it is not a claim that every capability below is implemented, released or ready for production. Consult the repository and reviewed implementation evidence for current availability.
+> **Under development toward the first release.** This wiki describes the design and roadmap, not a production-ready feature set. Consult the repository and reviewed implementation evidence for current availability.
 
 ---
 
@@ -32,6 +32,7 @@ An agent might be allowed to read one container's logs and restart another, whil
 | Principle | What it means |
 |---|---|
 | **Explicit, scoped access** | Permissions bind identities to specific container operations; access is denied by default. |
+| **Limit sensitive output** | Sanitize configuration before it reaches the caller, reducing accidental credential exposure to agents and cloud models. |
 | **One authorization model** | REST and MCP must enforce the same rules, including revocation and expiry. |
 | **Security before convenience** | Uncertain identity or safety state must not silently become permission. Direct Docker socket access remains highly privileged. |
 | **Small deployment footprint** | A Go backend, embedded web assets and SQLite storage, without a separate database service. |
@@ -50,7 +51,7 @@ The Phase 1 target combines:
 - **Persistent policy storage**, usage accounting and logical backup/restore.
 - **A hardened Docker image and Compose examples**, backed by isolated integration and release testing.
 
-These are release goals, not a list of currently available features. Authentication design targets and standards mappings do **not** establish NIST or FIPS conformance.
+For the boundaries behind these goals, including redaction limits and authentication-assurance claims, see [Security model and limitations](Security-model-and-limitations).
 
 ### Beyond the first release
 
@@ -80,6 +81,10 @@ Read [Security model and limitations](Security-model-and-limitations) for the in
 | [Security contracts](https://github.com/NicoTM77/Mandatary/blob/main/security-contracts.md) | Threat boundaries, fail-closed behavior and security acceptance obligations. |
 | [Support and deployment matrix](https://github.com/NicoTM77/Mandatary/blob/main/support-and-deployment-matrix.md) | Toolchain policy, target environments and deployment requirements. |
 
+## Reporting a vulnerability
+
+Use **Report a vulnerability** on the repository's [Security Advisories page](https://github.com/NicoTM77/Mandatary/security/advisories) to report suspected security issues privately. Do not disclose sensitive findings in public issues or pull requests. See [reporting guidance](Security-model-and-limitations#reporting-a-vulnerability) for what to include.
+
 ---
 
-**Documentation boundary:** this wiki is an introduction and navigation layer. Versioned architecture, security contracts and implementation documentation live in the main repository. Planning documents may retain historical status snapshots; planned behavior is not proof of shipped functionality.
+Versioned architecture, security contracts and implementation documentation live in the repository; this wiki provides an introduction and navigation.

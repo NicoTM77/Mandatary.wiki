@@ -4,7 +4,7 @@
 
 Mandatary is designed to mediate **which principal may perform which operation on which container**, and to reduce unnecessary disclosure of secrets in returned configuration. It does not remove the need to trust and protect the Docker host, the intermediary or the people who administer them.
 
-> **Read this as a design summary, not a release assurance.** Mandatary is under development. The requirements below describe the approved security model; they do not establish that all features are implemented or that a particular build has passed its release gates. Requests, approvals and temporary grants are planned Phase 2 features. The repository's versioned contracts and reviewed implementation evidence remain authoritative.
+> **Under development.** This page summarizes security requirements, not verified release guarantees. Requests, approvals and temporary grants are planned Phase 2 features. Versioned contracts and reviewed implementation evidence remain authoritative.
 
 ## 1. Where the boundary is
 
@@ -91,6 +91,21 @@ A deployment guide should be based on tested release artifacts. This wiki intent
 - **Not a universal data-loss-prevention system:** heuristic redaction cannot recognize all sensitive information.
 - **Not protection from an authorized host administrator or a compromised daemon.**
 - **Not an independent security audit, NIST conformance claim or FIPS certification.** Design targets, automated reviews and human acceptance are not substitutes for such evidence.
+
+## Reporting a vulnerability
+
+Please report suspected vulnerabilities through GitHub's private reporting feature: open the repository's [Security Advisories page](https://github.com/NicoTM77/Mandatary/security/advisories) and select **Report a vulnerability**. Private vulnerability reporting is enabled for Mandatary.
+
+Do not disclose sensitive findings in public issues, pull requests or wiki pages. In your private report, include:
+
+- The affected commit or version and relevant deployment conditions.
+- Reproduction steps using synthetic credentials and disposable test fixtures.
+- Expected versus observed behavior and the potential security impact.
+- Sanitized logs or a minimal proof of concept, if available.
+
+Do not include live credentials, master keys, personal data or unredacted production output. Do not test against systems you do not own or have permission to assess. If you discover an exposed real credential, treat it as compromised and revoke or rotate it rather than reproducing it in the report.
+
+No response-time, remediation-time or bounty commitment is made here.
 
 ## Authoritative references
 

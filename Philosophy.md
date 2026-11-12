@@ -2,6 +2,8 @@
 
 ### Help when you need it. Not unrestricted access forever.
 
+> **Under development.** This page explains the design philosophy, not a guarantee of available features. See [Security model and limitations](Security-model-and-limitations) for the protection boundaries.
+
 Mandatary began with a practical homelab problem: many Docker containers, a Hermes agent that could help manage them, and no desire to give that agent access to everything all of the time.
 
 An agent can be useful during troubleshooting. It can inspect a container, read logs and help work out what went wrong. But the access needed for one debugging session is not necessarily access it should retain tomorrow.
@@ -23,6 +25,7 @@ The design therefore asks specific questions:
 - **Who** is making the request?
 - **Which container** does it concern?
 - **Which operation** is permitted?
+- **What information** does the agent need to receive?
 - **For how long** should that permission exist?
 
 The goal is useful independence inside an explicit boundary—not a choice between an agent that can do nothing and one that can do everything.
@@ -71,21 +74,19 @@ Limiting what an agent can do is only half the problem. What it receives matters
 
 Container configuration can contain API keys, passwords, tokens and other credentials in environment variables. An agent investigating an ordinary configuration problem could encounter those values without needing or intending to use them. If its tool results are sent to a cloud-hosted model, those secrets can leave the homelab and enter the model provider's processing context. No malicious action is necessary: simply returning the raw configuration can create the exposure.
 
-Mandatary therefore treats **secret redaction as part of the access boundary**, not as a presentation preference. The approved configuration-inspection design returns a sanitized view, redacting environment values identified by secret-name patterns or high-entropy detection before they reach the caller. Permission to inspect configuration is not an exception that permits retrieving those values unredacted.
+Mandatary therefore treats **secret redaction as part of the access boundary**, not as a presentation preference. Permission to understand a service's configuration should not automatically mean receiving its credentials.
 
 The point is to let an agent understand how a service is configured without unnecessarily handing it the credentials that service uses. Asking the agent not to repeat a secret is too late if the secret has already been sent to the model.
 
-This matters especially with cloud-backed agents, but it is useful with local models too: avoiding unnecessary disclosure reduces what can spread into conversation histories, diagnostics and downstream integrations. Mandatary's own logging must also avoid becoming another route for secret exposure.
-
-**Redaction reduces risk; it is not a guarantee that every possible secret will be recognized.** Names and value heuristics cannot reliably identify all sensitive information, and sanitizing configuration does not make arbitrary application logs or other output secret-free. Scope permissions narrowly, avoid putting credentials into diagnostic output, and treat the remaining disclosure risk explicitly.
+The same principle applies with local models: avoid collecting credentials that the task does not require. **Redaction reduces risk; it cannot guarantee detection of every secret.** The [security model](Security-model-and-limitations#3-secret-redaction-has-a-defined-scope) explains its scope and the remaining risks.
 
 ## 6. Permission must remain meaningful after approval
 
 An approval is not the end of the security decision.
 
-Expiry and revocation must actually stop authorizing further work, with defined handling for operations and streams already in progress. Discovering that a container exists must not imply permission to operate it. A recreated container must not silently inherit authority intended for a different identity.
+People need to be able to change their minds about delegated authority. Expiry and revocation must have real effects, not merely change a label in an interface. They cannot undo completed actions or retrieve data already disclosed.
 
-When the system cannot establish a required identity or safety condition, uncertainty must not turn into permission. These are core design obligations, not optional hardening after the convenient parts work.
+When a required identity or safety condition is uncertain, the system should withhold access rather than guess. The [security model](Security-model-and-limitations) describes the enforcement obligations and their limits.
 
 ## 7. Keep the intermediary understandable and maintainable
 
@@ -103,14 +104,12 @@ Mandatary is primarily developed and maintained by AI agents, orchestrated throu
 
 **Final review and project decisions remain human responsibilities.** **NicoTM77** reviews pushed code and makes the final decisions on architecture, security constraints, scope and acceptance. Agent-generated reviews support that process; they do not replace his judgment or approval.
 
-This is an intentional part of the project: using agents to do useful technical work while keeping their authority bounded and human accountability explicit. AI involvement is not a guarantee of correctness or security; changes still need evidence, tests and review. Human oversight is not a claim of an independent security audit or certification.
+The development process follows the same philosophy as the product: delegate useful work while keeping authority bounded and human accountability explicit. Changes still need evidence, tests and review.
 
 ## The guiding question
 
-**What does this agent need to do, on which container, and for how long?**
+**What does this agent need to do, on which container, what information does it need to receive, and for how long does it need access?**
 
 Mandatary aims to make answering that question—and enforcing the answer—easy enough to be the normal way of working.
 
 [Back to Home](Home) · [Development roadmap](https://github.com/NicoTM77/Mandatary/blob/main/roadmap.md) · [Security contracts](https://github.com/NicoTM77/Mandatary/blob/main/security-contracts.md)
-
-*This page explains the project's motivation and design principles. It does not replace the versioned architecture and security contracts, establish release readiness, or claim that planned features are implemented.*
