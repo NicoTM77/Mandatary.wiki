@@ -8,7 +8,7 @@ An agent can be useful during troubleshooting. It can inspect a container, read 
 
 The tempting solution is to grant access now and remove it later. The problem is the *later* part. Once the immediate problem is solved, cleaning up permissions is easy to forget. A temporary need becomes permanent authority—not because someone deliberately chose it, but because nobody went back to undo it.
 
-**Mandatary exists to make a more deliberate approach practical.**
+**Mandatary exists to make a more deliberate approach practical—and to reduce what sensitive information reaches the agent in the first place.** Container inspection should help explain a service without unnecessarily exposing its credentials, especially when the agent uses a cloud-hosted model.
 
 > Useful autonomy should come from well-defined permissions, not from giving an agent the keys to everything and hoping it exercises restraint.
 
@@ -65,7 +65,21 @@ This is not a claim that agents are inherently untrustworthy. It is recognition 
 
 That boundary only helps if callers cannot bypass it. Giving the same agent direct Docker socket access would undermine the purpose of mediating its requests.
 
-## 5. Permission must remain meaningful after approval
+## 5. Permission to inspect is not permission to disclose secrets
+
+Limiting what an agent can do is only half the problem. What it receives matters too.
+
+Container configuration can contain API keys, passwords, tokens and other credentials in environment variables. An agent investigating an ordinary configuration problem could encounter those values without needing or intending to use them. If its tool results are sent to a cloud-hosted model, those secrets can leave the homelab and enter the model provider's processing context. No malicious action is necessary: simply returning the raw configuration can create the exposure.
+
+Mandatary therefore treats **secret redaction as part of the access boundary**, not as a presentation preference. The approved configuration-inspection design returns a sanitized view, redacting environment values identified by secret-name patterns or high-entropy detection before they reach the caller. Permission to inspect configuration is not an exception that permits retrieving those values unredacted.
+
+The point is to let an agent understand how a service is configured without unnecessarily handing it the credentials that service uses. Asking the agent not to repeat a secret is too late if the secret has already been sent to the model.
+
+This matters especially with cloud-backed agents, but it is useful with local models too: avoiding unnecessary disclosure reduces what can spread into conversation histories, diagnostics and downstream integrations. Mandatary's own logging must also avoid becoming another route for secret exposure.
+
+**Redaction reduces risk; it is not a guarantee that every possible secret will be recognized.** Names and value heuristics cannot reliably identify all sensitive information, and sanitizing configuration does not make arbitrary application logs or other output secret-free. Scope permissions narrowly, avoid putting credentials into diagnostic output, and treat the remaining disclosure risk explicitly.
+
+## 6. Permission must remain meaningful after approval
 
 An approval is not the end of the security decision.
 
@@ -73,7 +87,7 @@ Expiry and revocation must actually stop authorizing further work, with defined 
 
 When the system cannot establish a required identity or safety condition, uncertainty must not turn into permission. These are core design obligations, not optional hardening after the convenient parts work.
 
-## 6. Keep the intermediary understandable and maintainable
+## 7. Keep the intermediary understandable and maintainable
 
 Mandatary is intended to reduce the risk of delegated Docker access, but it also occupies a privileged position itself. Adding an intermediary does not make that privilege disappear.
 
