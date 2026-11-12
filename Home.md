@@ -64,6 +64,8 @@ The [roadmap](https://github.com/NicoTM77/Mandatary/blob/main/roadmap.md) define
 
 ## Explore the project
 
+Read [The philosophy behind Mandatary](Philosophy) for the homelab problem that started the project, why temporary access matters, and the principles behind its design.
+
 | Start here | What you will find |
 |---|---|
 | [Repository](https://github.com/NicoTM77/Mandatary) | Source code, implementation documentation and development activity. |
