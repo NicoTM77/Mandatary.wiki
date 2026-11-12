@@ -1,0 +1,15 @@
+### Mandatary
+
+- [Home](Home)
+- [Philosophy](Philosophy)
+- [Security model and limitations](Security-model-and-limitations)
+
+### In the repository
+
+- [Source code](https://github.com/NicoTM77/Mandatary)
+- [Roadmap](https://github.com/NicoTM77/Mandatary/blob/main/roadmap.md)
+- [Development guide](https://github.com/NicoTM77/Mandatary/blob/main/development.md)
+- [Technical decisions](https://github.com/NicoTM77/Mandatary/blob/main/technical-decisions.md)
+- [Security contracts](https://github.com/NicoTM77/Mandatary/blob/main/security-contracts.md)
+
+*Under development. Planned capabilities are not proof of release readiness.*

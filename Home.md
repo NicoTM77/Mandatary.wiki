@@ -68,6 +68,8 @@ The [roadmap](https://github.com/NicoTM77/Mandatary/blob/main/roadmap.md) define
 
 Read [The philosophy behind Mandatary](Philosophy) for the homelab problem that started the project, why temporary access matters, and the principles behind its design.
 
+Read [Security model and limitations](Security-model-and-limitations) for the intended enforcement boundary, secret-redaction scope, cloud-model disclosure risk and what Mandatary does not protect against.
+
 | Start here | What you will find |
 |---|---|
 | [Repository](https://github.com/NicoTM77/Mandatary) | Source code, implementation documentation and development activity. |
