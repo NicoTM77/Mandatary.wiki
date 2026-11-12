@@ -64,6 +64,8 @@ The [roadmap](https://github.com/NicoTM77/Mandatary/blob/main/roadmap.md) define
 
 ## Explore the project
 
+**Development model:** primarily AI-developed and maintained through Hermes Agent, using OpenAI and Anthropic models, with final human review and project direction by **NicoTM77**. See [How Mandatary is developed](Philosophy#how-mandatary-is-developed).
+
 Read [The philosophy behind Mandatary](Philosophy) for the homelab problem that started the project, why temporary access matters, and the principles behind its design.
 
 | Start here | What you will find |

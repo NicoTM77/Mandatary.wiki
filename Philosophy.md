@@ -97,6 +97,14 @@ Feature breadth is not the only measure of progress. A smaller system with clear
 
 ---
 
+## How Mandatary is developed
+
+Mandatary is primarily developed and maintained by AI agents, orchestrated through **Hermes Agent**, using models from **OpenAI and Anthropic**. Their work includes implementation, testing, documentation and automated code review.
+
+**Final review and project decisions remain human responsibilities.** **NicoTM77** reviews pushed code and makes the final decisions on architecture, security constraints, scope and acceptance. Agent-generated reviews support that process; they do not replace his judgment or approval.
+
+This is an intentional part of the project: using agents to do useful technical work while keeping their authority bounded and human accountability explicit. AI involvement is not a guarantee of correctness or security; changes still need evidence, tests and review. Human oversight is not a claim of an independent security audit or certification.
+
 ## The guiding question
 
 **What does this agent need to do, on which container, and for how long?**
