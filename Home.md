@@ -65,6 +65,8 @@ The [roadmap](https://github.com/NicoTM77/Mandatary/blob/main/roadmap.md) define
 
 ## Explore the project
 
+**Using or developing it today:** the roadmap is not yet complete and there is no release. [Implementation status](Implementation-status) separates what exists from what is planned, the [Developer guide](Developer-guide) covers building and testing, and [Running Mandatary](Running-Mandatary) summarizes the image and Compose deployment (isolated test environments only).
+
 **Development model:** primarily AI-developed and maintained through Hermes Agent, using OpenAI and Anthropic models, with final human review and project direction by **NicoTM77**. See [How Mandatary is developed](Philosophy#how-mandatary-is-developed).
 
 Read [The philosophy behind Mandatary](Philosophy) for the homelab problem that started the project, why temporary access matters, and the principles behind its design.

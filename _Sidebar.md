@@ -3,6 +3,9 @@
 - [Home](Home)
 - [Philosophy](Philosophy)
 - [Security model and limitations](Security-model-and-limitations)
+- [Implementation status](Implementation-status)
+- [Developer guide](Developer-guide)
+- [Running Mandatary](Running-Mandatary)
 - [Report a vulnerability](https://github.com/NicoTM77/Mandatary/security/advisories)
 
 ### In the repository
